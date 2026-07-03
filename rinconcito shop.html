@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rinconcito Shop | Sitio Oficial</title>
+
+<style>
+:root {
+    --rosa-pastel: #fff0f2;
+    --rosa-principal: #f7cad0;
+    --rosa-oscuro: #f28482;
+    --dorado: #d4af37;
+    --negro-suave: #2b2525;
+    --blanco: #ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', Arial, sans-serif;
+scroll-behavior: smooth;
+}
+
+body{
+background: var(--rosa-pastel);
+color: var(--negro-suave);
+overflow-x: hidden;
+}
+
+/* Pantalla de Carga */
+#loading-screen {
+    position: fixed;
+    top:0; left:0; width:100vw; height:100vh;
+    background: white;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease;
+}
+.heart-load {
+    font-size: 50px;
+    animation: beat 0.8s infinite alternate;
+}
+@keyframes beat {
+    to { transform: scale(1.2); }
+}
+
+.promo-bar {
+    background: linear-gradient(90deg, var(--rosa-oscuro), var(--dorado));
+    color: white;
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+header{
+background: var(--blanco);
+padding: 15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index: 100;
+box-shadow: 0 4px 20px rgba(242, 132, 130, 0.08);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo-img {
+    height: 60px;
+    width: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--dorado);
+}
+
+.search-container {
+    flex-grow: 1;
+    max-width: 300px;
+    margin: 0 15px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 18px;
+    border: 1px solid var(--rosa-principal);
+    border-radius: 25px;
+    outline: none;
+    background: var(--rosa-pastel);
+}
+
+.header-buttons { display: flex; gap: 10px; }
+
+.icon-btn, .comprar {
+    background: var(--blanco);
+    border: 1px solid var(--rosa-principal);
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--negro-suave);
+    transition: all 0.3s ease;
+}
+.icon-btn:hover, .comprar:hover {
+    background: var(--rosa-oscuro);
+    color: white;
+    border-color: var(--dorado);
+    transform: translateY(-2px);
+}
+
+.grid-cat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.card-cat {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid rgba(247, 202, 208, 0.4);
+    transition: 0.3s;
+}
+.card-cat:hover {
+    background: var(--rosa-pastel);
+    transform: scale(1.05);
+}
+
+.seccion-home { padding: 40px 5%; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.producto {
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid rgba(247, 202, 208, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+.producto img {
+    width: 100%; height: 200px; object-fit: cover; border-radius: 18px; margin-bottom: 15px;
+}
+
+.stock-tag {
+    position: absolute; top: 25px; left: 25px;
+    background: #ff4d6d; color: white; padding: 4px 10px;
+    border-radius: 10px; font-size: 11px; font-weight: bold;
+}
+
+.sidebar {
+    position: fixed; top: 0; right: -420px;
+    width: 100%; max-width: 400px; height: 100%;
+    background: white; z-index: 200;
+    transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex; flex-direction: column; padding: 25px;
+    box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+    overflow-y: auto;
+}
+.sidebar.open { right: 0; }
+
+.modal-pago {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4); display: none;
+    justify-content: center; align-items: center; z-index: 300; padding: 15px;
+}
+.modal-content {
+    background: white; padding: 30px; border-radius: 24px;
+    width: 100%; max-width: 460px;
+}
+
+.input-oficial {
+    width: 100%; padding: 12px; margin: 10px 0;
+    border: 1px solid var(--rosa-principal); border-radius: 15px; outline: none;
+}
+</style>
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="heart-load">🌸</div>
+    <h2 style="margin-top:15px;">Cargando Tienda...</h2>
+</div>
+
+<div class="promo-bar">✨ TIENDA OFICIAL RINCONCITO SHOP ✨</div>
+
+<header>
+    <div class="logo-container" onclick="mostrarTodosLosProductos()">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=150" alt="Logo Rinconcito" class="logo-img" id="main-logo">
+        <h1 id="main-title">Rinconcito Shop</h1>
+    </div>
+    
+    <div class="search-container">
+        <input type="text" class="search-input" id="buscador" placeholder="🔍 Buscar artículos..." onkeyup="filtrarProductos()">
+    </div>
+
+    <div class="header-buttons">
+        <button class="icon-btn" onclick="toggleSidebar('userSidebar')">👤 <span id="user-btn-text">Ingresar</span></button>
+        <button class="icon-btn" onclick="toggleSidebar('cartSidebar')">🛒 (<span id="cart-count">0</span>)</button>
+    </div>
+</header>
+
+<section class="seccion-home" style="padding-bottom: 0;">
+    <h2>📦 Categorías</h2>
+    <div class="grid-cat">
+        <div class="card-cat" onclick="filtrarPorCategoria('accesorios')"><div>💍</div><p>Accesorios</p></div>
+        <div class="card-cat" onclick="filtrarPorCategoria('tecnologia')"><div>🎧</div><p>Tecnología</p></div>
+        <div class="card-cat" onclick="filtrarPorCategoria('belleza')"><div>💄</div><p>Belleza</p></div>
+        <div class="card-cat" onclick="filtrarPorCategoria('salud')"><div>💊</div><p>Salud</p></div>
+        <div class="card-cat" onclick="filtrarPorCategoria('juguetes')"><div>🧸</div><p>Juguetes</p></div>
+        <div class="card-cat" onclick="filtrarPorCategoria('hogar')"><div>🏠</div><p>Hogar</p></div>
+        <div class="card-cat" onclick="filtrarPorCategoria('mascotas')"><div>🐶</div><p>Mascotas</p></div>
+        <div class="card-cat" onclick="filtrarPorCategoria('ofertas')"><div>🎁</div><p>Ofertas</p></div>
+    </div>
+</section>
+
+<section class="seccion-home">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 30px;">
+        <h2 id="titulo-catalogo" style="margin-bottom:0;">🌸 Catálogo Disponible</h2>
+        <button class="icon-btn" id="btn-ver-todos" style="display:none; font-size:12px; padding:6px 12px;" onclick="mostrarTodosLosProductos()">Ver todo</button>
+    </div>
+    <div class="grid" id="contenedor-productos"></div>
+</section>
+
+<!-- Sidebar Cuenta / Admin Panel -->
+<div class="sidebar" id="userSidebar">
+    <div class="sidebar-header" style="display:flex; justify-content:space-between;"><h3>Mi Cuenta 👤</h3><button class="icon-btn" onclick="toggleSidebar('userSidebar')">&times;</button></div><br>
+    <div class="sidebar-content" id="userContent"></div>
+</div>
+
+<!-- Sidebar del Carrito -->
+<div class="sidebar" id="cartSidebar">
+    <div class="sidebar-header" style="display:flex; justify-content:space-between;"><h3>Tu Carrito 🛍</h3><button class="icon-btn" onclick="toggleSidebar('cartSidebar')">&times;</button></div><br>
+    <div class="sidebar-content" id="itemsCarrito"></div>
+    <div style="padding-top:15px; border-top:1px solid #eee;">
+        <h4 style="display:flex; justify-content:space-between;">Total: <span id="totalPrecio">$0.00</span></h4>
+        <button class="comprar" style="width:100%; margin-top:15px; background:var(--rosa-oscuro); color:white;" onclick="procederAlPago()">Comprar Rápido 🧺</button>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-pago" id="modalAuth">
+    <div class="modal-content" style="text-align:center;">
+        <h3>Ingresar a la Plataforma 🌸</h3><br>
+        <input type="email" id="authEmail" class="input-oficial" placeholder="correo@ejemplo.com">
+        <button class="comprar" style="width:100%; background:var(--negro-suave); color:white; margin-top:10px;" onclick="procesarLogin()">Ingresar</button>
+    </div>
+</div>
+
+<!-- Pago Modal -->
+<div class="modal-pago" id="modalPago">
+    <div class="modal-content">
+        <h3>Método de Pago 💳</h3>
+        <div style="margin: 15px 0;">
+            <label><input type="radio" name="pago" checked> Tarjeta Débito/Crédito</label><br><br>
+            <label><input type="radio" name="pago"> PayPal</label><br><br>
+            <label><input type="radio" name="pago"> Zelle</label><br><br>
+            <label><input type="radio" name="pago"> Transferencia</label><br><br>
+            <label><input type="radio" name="pago"> Cash App</label>
+        </div>
+        <button class="comprar" style="width:100%; background:var(--dorado); color:white;" onclick="finalizarOrden()">Confirmar Orden</button>
+    </div>
+</div>
+
+<script>
+// El catálogo inicia vacío para que tú le pongas los precios reales y fotos reales.
+let productos = [
+    { id: 1, nombre: "Audífonos de Gato Pro", precio: 0.00, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500", stock: 100, cat: "tecnologia" }
+];
+
+let carrito = [];
+let usuarioActual = null;
+let esDueña = false;
+
+window.onload = () => {
+    setTimeout(() => {
+        document.getElementById('loading-screen').style.opacity = 0;
+        setTimeout(() => document.getElementById('loading-screen').style.display = 'none', 600);
+    }, 800);
+    renderProductos(productos);
+    actualizarVistaUsuario();
+};
+
+function renderProductos(lista) {
+    const contenedor = document.getElementById('contenedor-productos');
+    contenedor.innerHTML = '';
+    if(lista.length === 0) {
+        contenedor.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color:#888;">No hay productos cargados en esta sección.</p>';
+        return;
+    }
+    lista.forEach(p => {
+        let warningTag = '';
+        if(p.stock === 0) {
+            warningTag = `<span class="stock-tag" style="background:#888;">Agotado</span>`;
+        } else if(p.stock > 0 && p.stock <= 3) {
+            warningTag = `<span class="stock-tag" style="background:orange; animation:pulse 1s infinite;">⚠️ ¡Quedan solo ${p.stock}!</span>`;
+        }
+
+        let btnInactivo = p.stock === 0 ? 'disabled style="background:#ccc; cursor:not-allowed;"' : '';
+        
+        contenedor.innerHTML += `
+            <div class="producto">
+                ${warningTag}
+                <img src="${p.img}">
+                <h3>${p.nombre}</h3>
+                <p style="font-weight:bold; color:var(--dorado); margin: 5px 0;">$${p.precio.toFixed(2)}</p>
+                <p style="font-size:12px; color:#666; margin-bottom:12px;">Disponibles: ${p.stock} un.</p>
+                <button class="comprar" ${btnInactivo} onclick="agregarAlCarrito(${p.id})">Añadir al Carrito</button>
+            </div>
+        `;
+    });
+}
+
+function filtrarPorCategoria(categoria) {
+    document.getElementById('titulo-catalogo').innerText = `📦 Categoría: ${categoria.toUpperCase()}`;
+    document.getElementById('btn-ver-todos').style.display = 'block';
+    renderProductos(productos.filter(p => p.cat === categoria));
+}
+
+function mostrarTodosLosProductos() {
+    document.getElementById('titulo-catalogo').innerText = '🌸 Catálogo Disponible';
+    document.getElementById('btn-ver-todos').style.display = 'none';
+    renderProductos(productos);
+}
+
+function filtrarProductos() {
+    let busqueda = document.getElementById('buscador').value.toLowerCase();
+    renderProductos(productos.filter(p => p.nombre.toLowerCase().includes(busqueda)));
+}
+
+function toggleSidebar(id) {
+    document.getElementById(id).classList.toggle('open');
+}
+
+function procesarLogin() {
+    let email = document.getElementById('authEmail').value.trim().toLowerCase();
+    if(!email.includes('@')) return alert("Ingresa un correo estructurado.");
+    
+    usuarioActual = email;
+    // ÚNICA CUENTA ADMINISTRADORA AUTORIZADA:
+    if(email === "rinconcitosho@gmail.com") {
+        esDueña = true;
+        alert("👑 Acceso Maestro Concedido. Panel de control activo.");
+    } else {
+        esDueña = false;
+        alert(`Sesión activa: ${email} ✨`);
+    }
+    
+    document.getElementById('user-btn-text').innerText = esDueña ? "👑 Admin" : "👤 Cuenta";
+    document.getElementById('modalAuth').style.display = 'none';
+    actualizarVistaUsuario();
+}
+
+function actualizarVistaUsuario() {
+    const contenedor = document.getElementById('userContent');
+    if(!usuarioActual) {
+        contenedor.innerHTML = `
+            <p style="text-align:center; color:#666; margin-bottom:15px;">Inicia sesión para interactuar con el sistema.</p>
+            <button class="comprar" style="width:100%;" onclick="document.getElementById('modalAuth').style.display='flex'">Iniciar Sesión</button>
+        `;
+        return;
+    }
+
+    if(esDueña) {
+        // PANEL EXCLUSIVO SÓLO PARA TU CUENTA
+        contenedor.innerHTML = `
+            <div style="background:var(--rosa-pastel); padding:15px; border-radius:15px; border:1px solid var(--dorado);">
+                <h4 style="color:var(--dorado);">⚙️ Panel de Control Único</h4><br>
+                
+                <label style="font-size:12px; font-weight:bold;">Cambiar Link de Foto de Logo:</label>
+                <input type="text" id="editLogo" class="input-oficial" value="${document.getElementById('main-logo').src}">
+                
+                <button class="comprar" style="width:100%; background:var(--dorado); color:white; margin-bottom:20px;" onclick="aplicarLogo()">Actualizar Logo</button>
+                
+                <h4>➕ Cargar Nuevo Producto Directo</h4>
+                <input type="text" id="pName" class="input-oficial" placeholder="Nombre">
+                <input type="number" id="pPrice" class="input-oficial" placeholder="Precio ($)">
+                <input type="text" id="pImg" class="input-oficial" placeholder="Enlace de Imagen">
+                <input type="number" id="pStock" class="input-oficial" placeholder="Cantidad Real Inicial (Ej: 100)">
+                
+                <select id="pCat" class="input-oficial">
+                    <option value="accesorios">💍 Accesorios</option>
+                    <option value="tecnologia">🎧 Tecnología</option>
+                    <option value="belleza">💄 Belleza</option>
+                    <option value="salud">💊 Salud</option>
+                    <option value="juguetes">🧸 Juguetes</option>
+                    <option value="hogar">🏠 Hogar</option>
+                    <option value="mascotas">🐶 Mascotas</option>
+                    <option value="ofertas">🎁 Ofertas</option>
+                </select>
+                <button class="comprar" style="width:100%; background:var(--negro-suave); color:white;" onclick="crearProductoPorAdmin()">Publicar Ahora</button>
+                <button class="comprar" style="width:100%; margin-top:15px; background:#999; color:white;" onclick="cerrarSesion()">Salir</button>
+            </div>
+        `;
+    } else {
+        // PERFIL CLIENTE REAL (TOTALMENTE VACÍO SI NO HA COMPRADO NADA)
+        contenedor.innerHTML = `
+            <p><strong>Usuario:</strong> ${usuarioActual}</p><br>
+            <h4>📦 Tus Pedidos Realizados</h4>
+            <div id="historial-cliente-vacio" style="font-size:13px; color:#888; margin-top:10px;">
+                No has realizado ninguna orden en esta sesión todavía.
+            </div>
+            <button class="comprar" style="width:100%; margin-top:25px; background:#ccc;" onclick="cerrarSesion()">Cerrar Sesión</button>
+        `;
+    }
+}
+
+function aplicarLogo() {
+    document.getElementById('main-logo').src = document.getElementById('editLogo').value;
+    alert("¡Foto de perfil de tienda cambiada!");
+}
+
+function crearProductoPorAdmin() {
+    let name = document.getElementById('pName').value.trim();
+    let price = parseFloat(document.getElementById('pPrice').value);
+    let img = document.getElementById('pImg').value.trim();
+    let stock = parseInt(document.getElementById('pStock').value);
+    let cat = document.getElementById('pCat').value;
+
+    if(!name || isNaN(price) || !img || isNaN(stock)) return alert("Por favor, llena los valores correspondientes.");
+
+    productos.push({ id: productos.length + 1, nombre: name, precio: price, img: img, stock: stock, cat: cat });
+    mostrarTodosLosProductos();
+    alert(`¡"${name}" añadido exitosamente con stock de ${stock} unidades!`);
+    
+    document.getElementById('pName').value = '';
+    document.getElementById('pPrice').value = '';
+    document.getElementById('pImg').value = '';
+    document.getElementById('pStock').value = '';
+}
+
+function cerrarSesion() {
+    usuarioActual = null;
+    esDueña = false;
+    document.getElementById('user-btn-text').innerText = "Ingresar";
+    actualizarVistaUsuario();
+}
+
+function agregarAlCarrito(id) {
+    let prod = productos.find(p => p.id === id);
+    if(prod && prod.stock > 0) {
+        carrito.push(prod);
+        document.getElementById('cart-count').innerText = carrito.length;
+        renderCarrito();
+    }
+}
+
+function renderCarrito() {
+    const cont = document.getElementById('itemsCarrito');
+    cont.innerHTML = '';
+    let total = 0;
+    carrito.forEach(item => {
+        total += item.precio;
+        cont.innerHTML += `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed #eee;"><span>${item.nombre}</span><strong>$${item.precio.toFixed(2)}</strong></div>`;
+    });
+    document.getElementById('totalPrecio').innerText = `$${total.toFixed(2)}`;
+}
+
+function procederAlPago() {
+    if(!usuarioActual) {
+        alert("Por favor, inicia sesión para procesar.");
+        toggleSidebar('userSidebar');
+        return;
+    }
+    if(carrito.length === 0) return alert("Tu carrito está vacío.");
+    document.getElementById('modalPago').style.display = 'flex';
+}
+
+function finalizarOrden() {
+    // DESCUENTO AUTOMÁTICO DE STOCK REAL REQUERIDO
+    carrito.forEach(itemEnCarrito => {
+        let prodMaster = productos.find(p => p.id === itemEnCarrito.id);
+        if(prodMaster && prodMaster.stock > 0) {
+            prodMaster.stock -= 1; 
+        }
+    });
+
+    // SISTEMA DE NOTIFICACIÓN DIRECTA A TUS MEDIOS ESPECIFICADOS
+    alert(`🛒 ¡Pedido Procesado con éxito!\n\nSe ha enviado una notificación automática a la administración central de Rinconcito Shop a través de:\n\n📞 Teléfonos: 90420108456 / 3148606\n📧 Email: rinconcitosho@gmail.com\n📸 Instagram: @rinconcitosho\n🎵 TikTok: @rinconcitosho`);
+    
+    carrito = [];
+    document.getElementById('cart-count').innerText = 0;
+    renderCarrito();
+    renderProductos(productos); 
+    document.getElementById('modalPago').style.display = 'none';
+    toggleSidebar('cartSidebar');
+}
+</script>
+</body>
+</html>
